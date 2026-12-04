@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { NotificationDrawer } from './components/NotificationDrawer';
 import { AuthModal } from './components/AuthModal';
+import { DevelopmentOverlay } from './components/DevelopmentOverlay';
 
 import { LandingPage } from './views/LandingPage';
 import { FindBloodPage } from './views/FindBloodPage';
@@ -35,6 +36,7 @@ const AppContent: React.FC = () => {
 
   const [notificationsOpen, setNotificationsOpen] = useState<boolean>(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [devOverlayOpen, setDevOverlayOpen] = useState<boolean>(true);
 
   const fetchNotifications = useCallback(async () => {
     if (!user) {
@@ -218,6 +220,12 @@ const AppContent: React.FC = () => {
         notifications={notifications}
         onRefresh={fetchNotifications}
         onNavigate={handleNavigate}
+      />
+
+      <DevelopmentOverlay
+        isOpen={devOverlayOpen && !isPasswordRecovery}
+        onDismiss={() => setDevOverlayOpen(false)}
+        onReopen={() => setDevOverlayOpen(true)}
       />
     </div>
   );
