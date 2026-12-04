@@ -13,6 +13,8 @@ import { DonorDashboard } from './views/DonorDashboard';
 import { SeekerDashboard } from './views/SeekerDashboard';
 import { HospitalDashboard } from './views/HospitalDashboard';
 import { AdminDashboard } from './views/AdminDashboard';
+import { PrivacyPolicyPage } from './views/PrivacyPolicyPage';
+import { TermsPage } from './views/TermsPage';
 
 import type { BloodGroupType, NotificationItem } from './types';
 import { api } from './services/api';
@@ -189,29 +191,11 @@ const AppContent: React.FC = () => {
         )}
 
         {currentView === 'privacy' && (
-          <div className="max-w-3xl mx-auto px-4 py-12 space-y-4">
-            <h1 className="text-3xl font-black text-slate-900 font-display">Privacy Policy</h1>
-            <div className="bg-white p-8 rounded-3xl border border-slate-200 space-y-3 text-sm text-slate-600 leading-relaxed">
-              <p>FindBlood masks donor names publicly and restricts private user profiles, phone numbers, and exact locations using database-enforced Row Level Security.</p>
-              <p>Contact between seekers and donors happens via consent-based in-app connection requests and blood request responses.</p>
-              <button onClick={() => handleNavigate('landing')} className="mt-4 px-5 py-2.5 bg-slate-900 text-white text-xs font-extrabold rounded-xl">
-                Back to Home
-              </button>
-            </div>
-          </div>
+          <PrivacyPolicyPage onNavigate={handleNavigate} />
         )}
 
         {currentView === 'terms' && (
-          <div className="max-w-3xl mx-auto px-4 py-12 space-y-4">
-            <h1 className="text-3xl font-black text-slate-900 font-display">Terms of Service & Medical Disclaimer</h1>
-            <div className="bg-white p-8 rounded-3xl border border-slate-200 space-y-3 text-sm text-slate-600 leading-relaxed">
-              <p>FindBlood is a software coordination platform connecting voluntary donors, seekers, and hospitals across Tamil Nadu. It does not provide medical advice or determine clinical eligibility for blood donation.</p>
-              <p>All blood screening, testing, collection, and transfusion must be performed exclusively by qualified medical professionals at licensed healthcare facilities.</p>
-              <button onClick={() => handleNavigate('landing')} className="mt-4 px-5 py-2.5 bg-slate-900 text-white text-xs font-extrabold rounded-xl">
-                Back to Home
-              </button>
-            </div>
-          </div>
+          <TermsPage onNavigate={handleNavigate} />
         )}
       </main>
 
@@ -221,6 +205,7 @@ const AppContent: React.FC = () => {
         isOpen={authModalOpen}
         initialMode={authModalMode}
         onClose={() => setAuthModalOpen(false)}
+        onNavigate={handleNavigate}
         onSuccess={() => {
           setAuthModalOpen(false);
           void fetchNotifications();

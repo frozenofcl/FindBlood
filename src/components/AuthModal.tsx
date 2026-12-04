@@ -4,12 +4,14 @@ import { BloodDropIcon } from './BloodDropIcon';
 import { useAuth } from '../context/useAuth';
 import { api } from '../services/api';
 import type { BloodGroupType, District } from '../types';
+import { createSpaLinkHandler, getRouteHref } from '../seo/routeMeta';
 
 interface AuthModalProps {
   isOpen: boolean;
   initialMode: 'login' | 'register' | 'recovery';
   onClose: () => void;
   onSuccess: () => void;
+  onNavigate?: (view: string, params?: Record<string, unknown>) => void;
 }
 
 const BLOOD_GROUPS: BloodGroupType[] = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
@@ -19,6 +21,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   initialMode,
   onClose,
   onSuccess,
+  onNavigate,
 }) => {
   const { login, register, clearPasswordRecovery } = useAuth();
   const [mode, setMode] = useState<'login' | 'register' | 'forgot' | 'recovery'>(initialMode);
@@ -459,6 +462,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               ? 'Send Reset Link'
               : 'Update Password'}
           </button>
+
+          {mode === 'register' && onNavigate && (
+            <p className="text-[11px] text-slate-500 text-center leading-relaxed">
+              By creating an account, you confirm voluntary participation and agree to our{' '}
+              <a
+                href={getRouteHref('terms')}
+                onClick={createSpaLinkHandler('terms', onNavigate, undefined, onClose)}
+                className="text-blood-600 font-bold hover:underline"
+              >
+                Terms of Service
+              </a>{' '}
+              and{' '}
+              <a
+                href={getRouteHref('privacy')}
+                onClick={createSpaLinkHandler('privacy', onNavigate, undefined, onClose)}
+                className="text-blood-600 font-bold hover:underline"
+              >
+                Privacy Policy
+              </a>
+              .
+            </p>
+          )}
         </form>
 
         {/* Footer info */}
