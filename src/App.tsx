@@ -17,12 +17,16 @@ import { AdminDashboard } from './views/AdminDashboard';
 import type { BloodGroupType, NotificationItem } from './types';
 import { api } from './services/api';
 import { supabase } from './lib/supabase';
+import { applyDocumentSeo, getRouteHref, parseLocationToRoute } from './seo/routeMeta';
 
 const AppContent: React.FC = () => {
   const { user, isPasswordRecovery } = useAuth();
 
-  const [currentView, setCurrentView] = useState<string>('landing');
-  const [viewParams, setViewParams] = useState<Record<string, any>>({});
+  const [initialRoute] = useState(() =>
+    parseLocationToRoute(window.location.pathname, window.location.search)
+  );
+  const [currentView, setCurrentView] = useState<string>(initialRoute.view);
+  const [viewParams, setViewParams] = useState<Record<string, unknown>>(initialRoute.params);
 
   const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register' | 'recovery'>('login');
@@ -80,9 +84,34 @@ const AppContent: React.FC = () => {
     }
   }, [isPasswordRecovery]);
 
-  const handleNavigate = (view: string, params?: Record<string, any>) => {
+  // Keep page <title>, meta description, canonical URL, and Open Graph tags synced with current view
+  useEffect(() => {
+    applyDocumentSeo(currentView, viewParams);
+  }, [currentView, viewParams]);
+
+  // Support browser back/forward navigation across clean SPA URLs
+  useEffect(() => {
+    const handlePopState = () => {
+      const next = parseLocationToRoute(window.location.pathname, window.location.search);
+      setCurrentView(next.view);
+      setViewParams(next.params);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleNavigate = (view: string, params?: Record<string, unknown>) => {
+    const nextParams = params ?? {};
     setCurrentView(view);
-    if (params) setViewParams(params);
+    setViewParams(nextParams);
+
+    const nextHref = getRouteHref(view, nextParams);
+    const currentHref = `${window.location.pathname}${window.location.search}`;
+    if (currentHref !== nextHref) {
+      window.history.pushState({ view, params: nextParams }, '', nextHref);
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

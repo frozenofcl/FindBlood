@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /donor-dashboard
+Disallow: /seeker-dashboard
+Disallow: /hospital-dashboard
+Disallow: /admin-dashboard
+
+Sitemap: https://findblood.frozenn.in/sitemap.xml

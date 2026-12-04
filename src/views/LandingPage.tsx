@@ -3,6 +3,7 @@ import { Heart, Search, UserPlus, AlertTriangle, Shield, MapPin, Bell, Building2
 import { BloodDropIcon } from '../components/BloodDropIcon';
 import type { BloodGroupType, PublicStats } from '../types';
 import { api } from '../services/api';
+import { createSpaLinkHandler, getRouteHref } from '../seo/routeMeta';
 
 interface LandingPageProps {
   onNavigate: (view: string, params?: Record<string, any>) => void;
@@ -46,10 +47,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   const bloodGroups: BloodGroupType[] = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
-  const handleGroupSelect = (group: BloodGroupType) => {
-    onNavigate('find-blood', { bloodGroup: group });
-  };
-
   return (
     <div className="space-y-24 pb-20 overflow-hidden">
       
@@ -85,14 +82,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* Main Call to Actions */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-              <button
-                onClick={() => onNavigate('find-blood')}
+              <a
+                href={getRouteHref('find-blood')}
+                onClick={createSpaLinkHandler('find-blood', onNavigate)}
                 className="w-full sm:w-auto px-9 py-4.5 bg-gradient-to-r from-blood-600 to-red-600 hover:from-blood-500 hover:to-red-500 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-blood-600/40 transition-all flex items-center justify-center gap-2.5 group"
               >
                 <Search className="w-5 h-5 text-blood-100 transition-transform" />
                 Find Blood Available
                 <ArrowRight className="w-4 h-4 transition-transform" />
-              </button>
+              </a>
 
               <button
                 onClick={() => onOpenAuth('register')}
@@ -105,13 +103,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* Prominent Emergency Button */}
             <div className="pt-4">
-              <button
-                onClick={onOpenEmergency}
+              <a
+                href={getRouteHref('create-request', { emergency: true })}
+                onClick={(e) => {
+                  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onOpenEmergency();
+                }}
                 className="inline-flex items-center gap-3.5 px-8 py-4.5 bg-gradient-to-r from-red-600 via-blood-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-black text-sm uppercase tracking-wider rounded-full shadow-2xl transition-all border border-red-400/40"
               >
                 <AlertTriangle className="w-6 h-6 text-amber-300" />
                 <span>Urgent Emergency Request Needed? Click Here</span>
-              </button>
+              </a>
             </div>
 
             {/* Mini Trust Stats Pill */}
@@ -146,19 +151,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <h2 className="text-3xl font-extrabold text-slate-900 font-display">Search by Blood Group</h2>
               <p className="text-slate-500 text-xs sm:text-sm mt-1">Select your required blood type to discover matching active donors & nearest blood banks.</p>
             </div>
-            <button
-              onClick={() => onNavigate('find-blood')}
+            <a
+              href={getRouteHref('find-blood')}
+              onClick={createSpaLinkHandler('find-blood', onNavigate)}
               className="text-xs font-extrabold text-blood-600 hover:text-blood-700 flex items-center gap-1 hover:underline"
             >
               View Full Matching Engine →
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3.5">
             {bloodGroups.map((group) => (
-              <button
+              <a
                 key={group}
-                onClick={() => handleGroupSelect(group)}
+                href={getRouteHref('find-blood', { bloodGroup: group })}
+                onClick={createSpaLinkHandler('find-blood', onNavigate, { bloodGroup: group })}
                 className="p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-blood-500 hover:bg-gradient-to-b hover:from-blood-600 hover:to-blood-700 hover:text-white shadow-xs transition-all duration-200 text-center group flex flex-col items-center gap-2"
               >
                 <div className="w-11 h-11 rounded-full bg-blood-50 group-hover:bg-white/20 text-blood-600 group-hover:text-white flex items-center justify-center font-extrabold text-sm transition-colors">
@@ -166,7 +173,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
                 <span className="text-2xl font-black tracking-tight font-display">{group}</span>
                 <span className="text-[10px] uppercase font-extrabold text-slate-400 group-hover:text-white/90">Find Matches</span>
-              </button>
+              </a>
             ))}
           </div>
         </div>

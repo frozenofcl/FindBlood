@@ -2,15 +2,134 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FindBlood 🩸 | Save Lives - Tamil Nadu Blood Availability Platform</title>
-    <meta name="description" content="Location-aware blood donation and hospital inventory tracking platform connecting blood seekers, donors, and hospitals across Tamil Nadu." />
-    
+    <title>FindBlood | Save Lives - Tamil Nadu Blood Availability Platform</title>
+    <meta
+      name="description"
+      content="Find available blood donors, blood banks, and verified hospital blood inventory across all 38 districts of Tamil Nadu in real time."
+    />
+    <meta
+      name="keywords"
+      content="FindBlood, blood donation Tamil Nadu, emergency blood request, blood bank inventory Tamil Nadu, blood donors Chennai Coimbatore Madurai Salem, blood availability India"
+    />
+    <meta name="author" content="FindBlood" />
+    <meta name="application-name" content="FindBlood" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#DC2626" />
+    <meta name="geo.region" content="IN-TN" />
+    <meta name="geo.placename" content="Tamil Nadu, India" />
+
+    <link rel="canonical" href="https://findblood.frozenn.in/" />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FindBlood" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://findblood.frozenn.in/" />
+    <meta property="og:title" content="FindBlood | Save Lives - Tamil Nadu Blood Availability Platform" />
+    <meta
+      property="og:description"
+      content="Find available blood donors, blood banks, and verified hospital blood inventory across all 38 districts of Tamil Nadu in real time."
+    />
+    <meta property="og:image" content="https://findblood.frozenn.in/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="FindBlood Tamil Nadu real-time blood donor matching and hospital inventory platform"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://findblood.frozenn.in/" />
+    <meta name="twitter:title" content="FindBlood | Save Lives - Tamil Nadu Blood Availability Platform" />
+    <meta
+      name="twitter:description"
+      content="Find available blood donors, blood banks, and verified hospital blood inventory across all 38 districts of Tamil Nadu in real time."
+    />
+    <meta name="twitter:image" content="https://findblood.frozenn.in/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="FindBlood Tamil Nadu real-time blood donor matching and hospital inventory platform"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://findblood.frozenn.in/#organization",
+            "name": "FindBlood",
+            "url": "https://findblood.frozenn.in/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://findblood.frozenn.in/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "description": "Location-aware blood donation and hospital inventory coordination platform operating across all 38 districts of Tamil Nadu.",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Tamil Nadu, India"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://findblood.frozenn.in/#website",
+            "url": "https://findblood.frozenn.in/",
+            "name": "FindBlood",
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@id": "https://findblood.frozenn.in/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://findblood.frozenn.in/find-blood?group={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://findblood.frozenn.in/#webapp",
+            "name": "FindBlood Tamil Nadu",
+            "url": "https://findblood.frozenn.in/",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            },
+            "provider": {
+              "@id": "https://findblood.frozenn.in/#organization"
+            }
+          }
+        ]
+      }
+    </script>
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-red-500 selection:text-white">
     <div id="root"></div>
